@@ -1,0 +1,25 @@
+# Goal: Build the Docker image for devborad frontend and Push to Docker
+name: CI
+
+on: 
+  push:
+    branches: [master]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Docker Setup [Login]
+        uses: docker/login-actions@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+        
+      - name: Docker build
+        
+    
+    
+
+ 
